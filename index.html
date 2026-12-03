@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta property="og:title" content="Our Winter Romance · 星轨圣诞树婚纱照展示" />
+    <meta property="og:description" content="3D 粒子圣诞树与星轨婚纱照互动相册 · 支持手势与触屏体验" />
+    <meta property="og:image" content="./photos/sample_wedding_1.jpg" />
+    <title>Our Winter Romance · 星轨圣诞树婚纱照展示</title>
+  </head>
+  <body>
+    <div id="canvas-container"></div>
+
+    <!-- Drop Zone Overlay -->
+    <div id="drop-overlay" class="drop-overlay hidden">
+      <div class="drop-card">
+        <div class="drop-icon">✨</div>
+        <h2>松开鼠标导入婚纱照</h2>
+        <p>支持批量拖入 JPG / PNG / WebP 照片，立即挂上 3D 星轨圣诞树</p>
+      </div>
+    </div>
+
+    <!-- HUD Layer (toggled cleanly by 'H' key for pure screen recording) -->
+    <div id="hud-layer" class="hud-layer">
+      <!-- Top Left: Editable Title -->
+      <header class="brand-header">
+        <div class="eyebrow">WINTER MEMORY GALLERY</div>
+        <h1
+          id="couple-title"
+          class="couple-title"
+          contenteditable="true"
+          spellcheck="false"
+          title="点击可直接修改姓名与日期"
+        >
+          OUR WINTER ROMANCE · 2026
+        </h1>
+        <div id="status-badge" class="status-badge">
+          <span class="pulse-dot"></span>
+          <span id="mode-label">圣诞树模式 · 鼠标或手势可交互</span>
+        </div>
+      </header>
+
+      <!-- Top Right: Studio Controls -->
+      <aside class="studio-toolbar">
+        <label class="tool-btn primary" for="photo-input" title="批量导入你的婚纱照">
+          <span>📷 导入婚纱照</span>
+        </label>
+        <input id="photo-input" type="file" accept="image/*" multiple hidden />
+
+        <button id="btn-camera" class="tool-btn" type="button" title="开启摄像头 AI 手势控制">
+          <span>🖐 开启手势</span>
+        </button>
+
+        <div class="theme-group" role="group" aria-label="主题配色">
+          <button class="theme-chip active" data-theme="champagne" title="黑金香槟">黑金</button>
+          <button class="theme-chip" data-theme="aurora" title="浪漫粉银">粉银</button>
+          <button class="theme-chip" data-theme="classic" title="经典圣诞">红金</button>
+        </div>
+
+        <label class="tool-btn" for="audio-input" title="导入背景音乐 MP3">
+          <span>🎵 配乐</span>
+        </label>
+        <input id="audio-input" type="file" accept="audio/*" hidden />
+
+        <button id="btn-audio-toggle" class="tool-btn icon-only hidden" type="button" title="播放/暂停音乐">
+          🔊
+        </button>
+
+        <button id="btn-pure-mode" class="tool-btn" type="button" title="纯净录屏模式（快捷键 H）">
+          <span>🎬 纯净录屏 (H)</span>
+        </button>
+      </aside>
+
+      <!-- Bottom Left: MediaPipe Webcam PiP -->
+      <div id="webcam-pip" class="webcam-pip hidden">
+        <div class="pip-header">
+          <span class="pip-dot"></span>
+          <span id="gesture-detected">等待识别手势...</span>
+        </div>
+        <div class="pip-video-wrap">
+          <video id="webcam-video" autoplay playsinline muted></video>
+          <canvas id="hand-canvas"></canvas>
+        </div>
+      </div>
+
+      <!-- Bottom Center: Gesture & Mode Legend -->
+      <nav class="control-dock" aria-label="交互模式控制">
+        <button class="dock-btn active" data-mode="tree" type="button">
+          <span class="dock-emoji">✊</span>
+          <span>聚拢圣诞树 <kbd>1</kbd></span>
+        </button>
+        <button class="dock-btn" data-mode="galaxy" type="button">
+          <span class="dock-emoji">🖐</span>
+          <span>散开星轨 <kbd>2</kbd></span>
+        </button>
+        <button class="dock-btn" data-mode="focus" type="button">
+          <span class="dock-emoji">👌</span>
+          <span>放大婚纱照 <kbd>3</kbd></span>
+        </button>
+        <div class="dock-divider"></div>
+        <button id="btn-prev-photo" class="dock-btn compact" type="button" title="上一张 (←)">‹</button>
+        <button id="btn-next-photo" class="dock-btn compact" type="button" title="下一张 (→)">›</button>
+      </nav>
+    </div>
+
+    <!-- Subtle hint when HUD is hidden -->
+    <div id="pure-hint" class="pure-hint hidden">按 H 键恢复控制栏</div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
